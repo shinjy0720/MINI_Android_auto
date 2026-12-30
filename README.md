@@ -1,6 +1,6 @@
 **한국어** · [English](README.en.md)
 
-# AA-Custom — Android Auto (NBT-AAD) MINI용 커스텀
+# MINI_Android_auto — Android Auto (NBT-AAD) MINI용 커스텀
 
 MINI Custom App Installer 의 **Android Auto 탭 → 'MINI용 커스텀'** 릴리스를 만드는 레포입니다(2026-12-16 설치 앱 레포에서 분리).
 Sq00ky/Supra-iDrive6-Android-Auto(NBT-AAD) 공식 릴리스를 **재빌드 없이** 앱의 AA payload 포맷으로 재포장하고, iDrive 메뉴를 한국어로 바꿉니다.
