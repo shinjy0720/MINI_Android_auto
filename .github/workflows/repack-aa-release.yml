@@ -11,13 +11,13 @@ name: Repack Android Auto (NBT-AAD) -> release
 #   SHA256SUMS.txt
 #
 # 사용법: Actions → 이 워크플로 → Run workflow → 공식 태그(비우면 최신 정식 릴리스).
-# 앱의 Android Auto 탭 → "MINI용 커스텀" 에서 이 릴리스가 보인다(앱은 이 레포 AA-Custom 에서 읽음).
+# 앱의 Android Auto 탭 → "MINI용 커스텀" 에서 이 릴리스가 보인다(앱은 이 레포 MINI_Android_auto 에서 읽음).
 
 on:
   workflow_dispatch:
     inputs:
       version:
-        description: "우리 버전 (예: 1.0.0) — 릴리스 이름 'MINI Android Auto 1.0.0', 태그 aa-1.0.0"
+        description: "우리 버전 (예: 1.0.0) — 릴리스 이름 'MINI_Android_auto v1.0.0', 태그 aa-1.0.0"
         required: true
         default: "1.0.0"
       tag:
@@ -49,7 +49,7 @@ jobs:
     steps:
       - uses: actions/checkout@v4
 
-      # 2026-12-16: moved here from MINI-Custom-App-Installer. The Korean menu scripts (patch/ko_aa_texts.py, patch/menu_location.py)
+      # 2026-12-16: moved here from MINI_Custom_Installer. The Korean menu scripts (patch/ko_aa_texts.py, patch/menu_location.py)
       # live in Carplay_Hud_Custom's patch chain: checked out and put in patch/ as before.
       - name: Checkout Carplay_Hud_Custom (patch/ko_aa_texts.py, patch/menu_location.py)
         uses: actions/checkout@v4
@@ -174,7 +174,7 @@ jobs:
           # Move the Android Auto menu entries to the ConnectedDrive / MINI Connected menu (state 50) — matches the CarPlay HUD plugin.
           python3 patch/menu_location.py out/androidauto/plugin --aa
           MOD="$MOD AA menu moved to ConnectedDrive/MINI Connected (state 50)."
-          # MINI: the HUD is drawn by 'AA HUD 고급설정' (AA_HUD_CUSTOM / AA_HUD_WIDE_VIEW): NBT-AAD's own Cluster & HUD settings are
+          # MINI: the HUD is drawn by 'AA HUD 고급설정' (AA_HUD_CUSTOM / MINI_AA_Wide_View): NBT-AAD's own Cluster & HUD settings are
           # taken out of the menu and their flags cleared at install (clear-flags.txt, read by the installer app) — 2026-12-16
           python3 tools/aa_no_hud.py out/androidauto/plugin out/androidauto
           MOD="$MOD Cluster & HUD settings removed from the menu and switched off (the HUD is drawn by AA HUD 고급설정)."
@@ -196,7 +196,7 @@ jobs:
         uses: softprops/action-gh-release@v2
         with:
           tag_name: ${{ steps.rel.outputs.out }}
-          name: MINI Android Auto ${{ steps.rel.outputs.ver }}
+          name: MINI_Android_auto v${{ steps.rel.outputs.ver }}
           prerelease: ${{ steps.rel.outputs.pre == 'true' }}
           make_latest: false
           body: |

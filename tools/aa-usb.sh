@@ -1,10 +1,10 @@
 #!/bin/ksh
 # AA HUD 고급설정 → "Android Auto USB 업데이트" (2026-12-16): 컴퓨터·휴대폰 없이 USB 로 Android Auto(NBT-AAD, MINI용 커스텀)를 업데이트.
-# AA-Custom 의 tools/aa-usb.sh. AA HUD 의 두 빌드(AA_HUD_CUSTOM, AA_HUD_WIDE_VIEW)가 이 파일을 메뉴 플러그인 안에 문자열로 넣는다.
+# MINI_Android_auto 의 tools/aa-usb.sh. AA HUD 의 두 빌드(AA_HUD_CUSTOM, MINI_AA_Wide_View)가 이 파일을 메뉴 플러그인 안에 문자열로 넣는다.
 #
 #   aa-usb.sh update [who]
 #
-# USB 맨 위에 둘 것: AA-Custom 릴리스의 mini-aa-payload-<태그>.zip 을 푼 폴더(이름 아무거나). 그 안이나 한두 단계 아래에 androidauto/
+# USB 맨 위에 둘 것: MINI_Android_auto 릴리스의 mini-aa-payload-<태그>.zip 을 푼 폴더(이름 아무거나). 그 안이나 한두 단계 아래에 androidauto/
 # (androidauto/nbt-aad, androidauto/plugin/<5개>, androidauto/VERSION.txt, 있으면 extra/·clear-flags.txt). 여러 개면 가장 높은 버전.
 # USB 맨 위에 androidauto/ 가 바로 있어도 됨.
 #
